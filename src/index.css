@@ -838,39 +838,6 @@ a.btn {
   font-size: 13px;
   font-weight: 700;
 }
-.shop-card {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 14px;
-  border-radius: 14px;
-  background: #fff;
-  border: 1px solid #eee;
-  margin-bottom: 8px;
-  color: var(--red);
-  cursor: pointer;
-  text-align: left;
-  width: 100%;
-}
-.shop-card.linkish {
-  text-decoration: none;
-}
-.shop-card b {
-  display: block;
-  color: #111;
-  font-size: 14px;
-  font-weight: 700;
-}
-.shop-card > div {
-  flex: 1;
-  min-width: 0;
-}
-.shop-card span {
-  display: block;
-  color: var(--text-3);
-  font-size: 12px;
-  margin-top: 2px;
-}
 .guide-steps {
   display: flex;
   flex-direction: column;
@@ -4352,3 +4319,48 @@ body, button, input { word-break: keep-all; overflow-wrap: anywhere; }
 .elder-mission-check { position: absolute; right: -3px; bottom: -2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-green); box-shadow: 0 0 0 2px #fff; }
 .elder-home .elder-mission-seal .elder-mission-check svg { position: static; color: #fff; }
 .rd-delta .rd-delta-tri { color: inherit; } /* 회복·피로도 카드(.rd-pair span 회색)에서도 삼각형이 숫자와 같은 색 */
+
+/* ——— 처음 안내 3장 (StartGuideScreen, 반지 연결 직후) ——— */
+.sg-screen { background: #fff; }
+.sg-header { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; flex-shrink: 0; }
+.sg-skip { height: 44px; padding: 0 12px; border: none; background: none; font-size: 16px; font-weight: 600; color: var(--text-3); }
+.sg-body { padding-top: 12px; text-align: center; animation: sg-in 0.2s ease-out; }
+@keyframes sg-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.sg-title { font-size: 26px; font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; color: var(--text); margin: 0 0 10px; }
+.sg-lead { font-size: 17px; line-height: 1.55; color: var(--text-2); margin: 0; }
+.sg-note { font-size: 15px; line-height: 1.5; color: var(--text-3); margin: 20px 0 0; }
+
+.sg-missions { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.sg-mission { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: var(--cream); }
+.sg-mission-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.sg-mission-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sg-mission-text b { font-size: 17px; font-weight: 700; color: var(--text); }
+.sg-mission-text em { font-style: normal; font-size: 15px; color: var(--text-2); }
+.sg-mission > strong { flex-shrink: 0; font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.sg-monthly { margin-top: 10px; }
+
+.sg-figure { position: relative; width: 100%; max-width: 260px; aspect-ratio: 1; margin: 4px auto 24px; border-radius: 24px; overflow: hidden; }
+.sg-figure img, .sg-figure svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sg-figure-detail { position: absolute; right: 4%; bottom: 5%; width: 34%; aspect-ratio: 288 / 386; padding: 6px; box-sizing: content-box; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(26, 35, 50, 0.12); }
+.sg-figure-detail img, .sg-figure-detail svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.sg-figure-tag { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; background: var(--brand-green); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+
+.sg-hero-ico { display: grid; place-items: center; width: 96px; height: 96px; margin: 28px auto 24px; border-radius: 50%; }
+.sg-checks { list-style: none; margin: 14px auto 0; padding: 0; width: fit-content; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.sg-checks li { display: flex; align-items: flex-start; gap: 8px; font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.4; }
+.sg-checks li i { color: var(--brand-green); line-height: 1; margin-top: 2px; }
+.sg-checks small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--text-3); }
+
+.sg-footer { display: flex; flex-direction: column; gap: 14px; }
+.sg-dots { display: flex; justify-content: center; gap: 8px; }
+.sg-dots i { width: 8px; height: 8px; border-radius: 4px; background: #D9DCE1; transition: width 0.2s; }
+.sg-dots i.on { width: 22px; background: var(--text); }
+.sg-footer .btn { height: 60px; }
+.sg-guide-link { height: 36px; border: none; background: none; font-size: 15px; font-weight: 600; color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
+.sg-guide-link.off { visibility: hidden; }
+
+@media (max-width: 340px) {
+  .sg-title { font-size: 23px; }
+  .sg-mission { padding: 12px; gap: 10px; }
+  .sg-mission-ico { width: 38px; height: 38px; }
+}
