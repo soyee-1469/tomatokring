@@ -9,7 +9,6 @@ import {
   Check,
   Drop,
   Heart,
-  ShoppingBag,
   Sparkle,
   Thermometer,
   Waveform,
@@ -33,7 +32,7 @@ import { shrinkImage } from './imageUtil'
 import { MEALS } from './meals'
 import { DayArc, DeltaChip, GradeTicks, rhythmHeadline } from './components/RhythmGrade'
 import { DEFAULT_CARD_ORDER, getSession, hasRhythmRecord, RHYTHM_MIN_DAYS, RHYTHM_TREND_DAYS, addStressReading, completeOnboarding, isClaimed, isMeasureDone, markClaimed, maskSerial, pairRing, setCardOrder, setConditionCheck, todayCondition, todayDietPhoto, saveDietPhoto, markMeasureDone, type ConditionAnswer, type HomeCardKind, type MeasureKind, type MissionCardKind, unpairRing, validDayCount } from './session'
-import { openVitalingShop, VITALING_SHOP_URL } from './shop'
+import { openVitalingShop } from './shop'
 import {
   ACTIVITY_COLORS,
   ACTIVITY_LEGEND,
@@ -42,6 +41,8 @@ import {
 } from './palette'
 import { TERMS_DOCS, TERMS_LIST, type TermsDocId } from './termsDocs'
 import { useSession } from './useSession'
+import ringImg from './assets/guide/ring.png'
+import { MissionList, RingFigure } from './screens/StartGuideScreen'
 import { addDays, startOfDay, WEEKDAYS } from './dates'
 import { formatP } from './components/ClaimBanner'
 
@@ -236,7 +237,7 @@ export function PairScreen() {
               <PrimaryButton disabled={!selected || busy} onClick={connect}>{busy ? '연결 중…' : '연결하기'}</PrimaryButton>
             )}
             {step === 'done' && (
-              <PrimaryButton onClick={() => navigate('/vitaling/home', { replace: true })}>홈으로</PrimaryButton>
+              <PrimaryButton onClick={() => navigate('/vitaling/start', { replace: true })}>다음</PrimaryButton>
             )}
             {step === 'scan' && (
               <button type="button" className="btn-cancel" onClick={() => navigate('/vitaling/home')}>나중에 연결할게요</button>
@@ -1536,7 +1537,7 @@ export function GuideScreen() {
 
   const steps = [
     { n: '1', title: '반지 연결', desc: '블루투스를 켜고 반지를 가까이 두면 t.ring이 반지를 찾아 연결해요. 고유번호는 자동으로 찾아 연동해요.' },
-    { n: '2', title: '매일 착용하고 잠자기', desc: '잘 때도 끼고 자야 수면 기록이 쌓이고, 7일이 모이면 바디 리듬이 계산돼요.' },
+    { n: '2', title: '매일 착용하고 잠자기', desc: `잘 때도 끼고 자야 수면 기록이 쌓여요. 수면 효율 ${SLEEP_REWARD_MIN_EFF}% 이상이면 수면 포인트를 받고, 유효 기록 ${RHYTHM_MIN_DAYS}회부터 바디 리듬 점수가 나와요.` },
     { n: '3', title: '홈에서 확인하고 포인트 받기', desc: '스트레스 · 식단 · 걷기 · 수면 · 설문을 확인하면 포인트가 지급돼요.' },
   ]
 
@@ -1554,9 +1555,9 @@ export function GuideScreen() {
           <Header title="사용 방법" backTo="/vitaling/my" />
           <div className="scroll">
             <div className="hero-visual" style={{ marginBottom: 8 }}>
-              <div className="ring-3d" />
+              <img className="guide-ring" src={ringImg} alt="t.ring 반지" />
             </div>
-            <p className="eyebrow" style={{ textAlign: 'center' }}>TOMATALK RING</p>
+            <p className="eyebrow" style={{ textAlign: 'center' }}>t.ring</p>
             <h2 className="headline" style={{ textAlign: 'center', fontSize: 20 }}>
               반지를 끼고 있기만 하면<br />토마톡이 건강을 챙겨요
             </h2>
@@ -1574,6 +1575,19 @@ export function GuideScreen() {
               ))}
             </div>
 
+            <p className="section-label">반지 끼는 법</p>
+            <div className="guide-wear">
+              <RingFigure />
+              <b>센서가 손바닥 쪽을 향하게 끼워 주세요</b>
+              <span>너무 헐겁거나 꽉 끼면 값이 다르게 나와요.</span>
+            </div>
+
+            <p className="section-label">포인트 받는 법</p>
+            <div className="guide-points">
+              <MissionList />
+              <p>미션마다 하루에 한 번, 홈에서 받기 버튼을 눌러 받아요.</p>
+            </div>
+
             <p className="section-label">주요 기능</p>
             <div className="feature-list">
               {features.map(({ icon: Icon, title, desc }) => (
@@ -1586,16 +1600,7 @@ export function GuideScreen() {
                 </div>
               ))}
             </div>
-
-            <p className="section-label">반지가 아직 없다면</p>
-            <a className="shop-card linkish" href={VITALING_SHOP_URL} target="_blank" rel="noreferrer">
-              <ShoppingBag size={22} weight="light" />
-              <div>
-                <b>공식몰에서 구매하기</b>
-                <span>링크로 이동 · 색상·사이즈·배송지 입력</span>
-              </div>
-              <CaretRight size={16} weight="light" color="#999" />
-            </a>
+            <p className="guide-note">t.ring은 의료기기가 아니에요.</p>
           </div>
           <div className="footer shadow">
             <button type="button" className="btn btn-primary" onClick={() => navigate('/vitaling/pair')}>

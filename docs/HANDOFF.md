@@ -79,7 +79,8 @@ docs/
 | `/vitaling/settings/auto-measure` | 자동 측정 모드 |
 | `/vitaling/goals`, `/vitaling/my/profile` | 목표 · 내 정보 |
 | `/reward/history` | 보상 내역 |
-| `/vitaling/guide`, `/vitaling/help` | 사용 안내 · 도움말 |
+| `/vitaling/start` | 처음 안내 3장 (반지 연결 직후 → 홈) |
+| `/vitaling/guide`, `/vitaling/help` | 사용 방법 · 도움말 (사용 방법은 지금 화면 그대로. `docs/GUIDE-COPY.md`의 13개 주제는 참고용) |
 
 `/vitaling/serial`(옛 고유번호 입력)은 설정으로 넘깁니다.
 
