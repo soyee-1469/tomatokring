@@ -41,6 +41,7 @@ import {
 } from './palette'
 import { TERMS_DOCS, TERMS_LIST, type TermsDocId } from './termsDocs'
 import { useSession } from './useSession'
+import ringImg from './assets/guide/ring.png'
 import { addDays, startOfDay, WEEKDAYS } from './dates'
 import { formatP } from './components/ClaimBanner'
 
@@ -1553,9 +1554,9 @@ export function GuideScreen() {
           <Header title="사용 방법" backTo="/vitaling/my" />
           <div className="scroll">
             <div className="hero-visual" style={{ marginBottom: 8 }}>
-              <div className="ring-3d" />
+              <img className="guide-ring" src={ringImg} alt="t.ring 반지" />
             </div>
-            <p className="eyebrow" style={{ textAlign: 'center' }}>TOMATALK RING</p>
+            <p className="eyebrow" style={{ textAlign: 'center' }}>t.ring</p>
             <h2 className="headline" style={{ textAlign: 'center', fontSize: 20 }}>
               반지를 끼고 있기만 하면<br />토마톡이 건강을 챙겨요
             </h2>
