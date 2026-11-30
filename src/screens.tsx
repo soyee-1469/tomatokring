@@ -9,6 +9,7 @@ import {
   Check,
   Drop,
   Heart,
+  ShoppingBag,
   Sparkle,
   Thermometer,
   Waveform,
@@ -32,7 +33,7 @@ import { shrinkImage } from './imageUtil'
 import { MEALS } from './meals'
 import { DayArc, DeltaChip, GradeTicks, rhythmHeadline } from './components/RhythmGrade'
 import { DEFAULT_CARD_ORDER, getSession, hasRhythmRecord, RHYTHM_MIN_DAYS, RHYTHM_TREND_DAYS, addStressReading, completeOnboarding, isClaimed, isMeasureDone, markClaimed, maskSerial, pairRing, setCardOrder, setConditionCheck, todayCondition, todayDietPhoto, saveDietPhoto, markMeasureDone, type ConditionAnswer, type HomeCardKind, type MeasureKind, type MissionCardKind, unpairRing, validDayCount } from './session'
-import { openVitalingShop } from './shop'
+import { openVitalingShop, VITALING_SHOP_URL } from './shop'
 import {
   ACTIVITY_COLORS,
   ACTIVITY_LEGEND,
@@ -235,7 +236,7 @@ export function PairScreen() {
               <PrimaryButton disabled={!selected || busy} onClick={connect}>{busy ? '연결 중…' : '연결하기'}</PrimaryButton>
             )}
             {step === 'done' && (
-              <PrimaryButton onClick={() => navigate('/vitaling/start', { replace: true })}>다음</PrimaryButton>
+              <PrimaryButton onClick={() => navigate('/vitaling/home', { replace: true })}>홈으로</PrimaryButton>
             )}
             {step === 'scan' && (
               <button type="button" className="btn-cancel" onClick={() => navigate('/vitaling/home')}>나중에 연결할게요</button>
@@ -1585,6 +1586,16 @@ export function GuideScreen() {
                 </div>
               ))}
             </div>
+
+            <p className="section-label">반지가 아직 없다면</p>
+            <a className="shop-card linkish" href={VITALING_SHOP_URL} target="_blank" rel="noreferrer">
+              <ShoppingBag size={22} weight="light" />
+              <div>
+                <b>공식몰에서 구매하기</b>
+                <span>링크로 이동 · 색상·사이즈·배송지 입력</span>
+              </div>
+              <CaretRight size={16} weight="light" color="#999" />
+            </a>
           </div>
           <div className="footer shadow">
             <button type="button" className="btn btn-primary" onClick={() => navigate('/vitaling/pair')}>
