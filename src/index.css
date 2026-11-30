@@ -823,6 +823,21 @@ a.btn {
   font-size: 13px;
   font-weight: 700;
 }
+.guide-wear { text-align: center; }
+.guide-wear .sg-figure { max-width: 220px; margin: 0 auto 16px; }
+.guide-wear b { display: block; font-size: 15px; font-weight: 700; color: var(--text); }
+.guide-wear span { display: block; margin-top: 4px; font-size: 13px; color: var(--text-3); }
+.guide-points .sg-missions { margin-top: 0; }
+/* 처음 안내(큰 글씨)보다 작게 — 사용 방법의 다른 카드(14/12px)와 크기를 맞춤 */
+.guide-points .sg-mission { gap: 12px; padding: 12px 14px; border-radius: 14px; background: #f7f7f8; }
+.guide-points .sg-mission-ico { width: 36px; height: 36px; }
+.guide-points .sg-mission-ico svg { width: 20px; height: 20px; }
+.guide-points .sg-mission-text b { font-size: 14px; }
+.guide-points .sg-mission-text em { font-size: 12px; color: var(--text-3); }
+.guide-points .sg-mission > strong { font-size: 14px; }
+.guide-points .sg-monthly { margin-top: 10px; }
+.guide-points p { margin: 10px 2px 0; font-size: 13px; color: var(--text-3); }
+.guide-note { margin: 18px 0 4px; text-align: center; font-size: 13px; color: var(--text-3); }
 .guide-steps {
   display: flex;
   flex-direction: column;

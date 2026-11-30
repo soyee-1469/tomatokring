@@ -42,6 +42,7 @@ import {
 import { TERMS_DOCS, TERMS_LIST, type TermsDocId } from './termsDocs'
 import { useSession } from './useSession'
 import ringImg from './assets/guide/ring.png'
+import { MissionList, RingFigure } from './screens/StartGuideScreen'
 import { addDays, startOfDay, WEEKDAYS } from './dates'
 import { formatP } from './components/ClaimBanner'
 
@@ -1536,7 +1537,7 @@ export function GuideScreen() {
 
   const steps = [
     { n: '1', title: '반지 연결', desc: '블루투스를 켜고 반지를 가까이 두면 t.ring이 반지를 찾아 연결해요. 고유번호는 자동으로 찾아 연동해요.' },
-    { n: '2', title: '매일 착용하고 잠자기', desc: '잘 때도 끼고 자야 수면 기록이 쌓이고, 7일이 모이면 바디 리듬이 계산돼요.' },
+    { n: '2', title: '매일 착용하고 잠자기', desc: `잘 때도 끼고 자야 수면 기록이 쌓여요. 수면 효율 ${SLEEP_REWARD_MIN_EFF}% 이상이면 수면 포인트를 받고, 유효 기록 ${RHYTHM_MIN_DAYS}회부터 바디 리듬 점수가 나와요.` },
     { n: '3', title: '홈에서 확인하고 포인트 받기', desc: '스트레스 · 식단 · 걷기 · 수면 · 설문을 확인하면 포인트가 지급돼요.' },
   ]
 
@@ -1574,6 +1575,19 @@ export function GuideScreen() {
               ))}
             </div>
 
+            <p className="section-label">반지 끼는 법</p>
+            <div className="guide-wear">
+              <RingFigure />
+              <b>센서가 손바닥 쪽을 향하게 끼워 주세요</b>
+              <span>너무 헐겁거나 꽉 끼면 값이 다르게 나와요.</span>
+            </div>
+
+            <p className="section-label">포인트 받는 법</p>
+            <div className="guide-points">
+              <MissionList />
+              <p>미션마다 하루에 한 번, 홈에서 받기 버튼을 눌러 받아요.</p>
+            </div>
+
             <p className="section-label">주요 기능</p>
             <div className="feature-list">
               {features.map(({ icon: Icon, title, desc }) => (
@@ -1586,6 +1600,7 @@ export function GuideScreen() {
                 </div>
               ))}
             </div>
+            <p className="guide-note">t.ring은 의료기기가 아니에요.</p>
           </div>
           <div className="footer shadow">
             <button type="button" className="btn btn-primary" onClick={() => navigate('/vitaling/pair')}>
