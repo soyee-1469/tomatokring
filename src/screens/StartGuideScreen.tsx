@@ -38,11 +38,10 @@ function MissionRow({ m }: { m: Mission }) {
   )
 }
 
-function PointsPage() {
+/** 미션 목록 — 처음 안내 1장과 사용 방법 화면이 같이 쓴다 */
+export function MissionList() {
   return (
     <>
-      <h2 className="sg-title">매일 이렇게 하면<br />포인트를 받아요</h2>
-      <p className="sg-lead">미션마다 하루에 한 번 받아요.</p>
       <ul className="sg-missions">
         {DAILY.map((m) => <MissionRow key={m.id} m={m} />)}
       </ul>
@@ -51,6 +50,16 @@ function PointsPage() {
           <MissionRow m={{ id: 'survey', label: '설문', rule: '한 달에 한 번 참여', p: REWARD_P.survey }} />
         </ul>
       )}
+    </>
+  )
+}
+
+function PointsPage() {
+  return (
+    <>
+      <h2 className="sg-title">매일 이렇게 하면<br />포인트를 받아요</h2>
+      <p className="sg-lead">미션마다 하루에 한 번 받아요.</p>
+      <MissionList />
       <p className="sg-note">포인트는 홈에서 받기 버튼을 눌러 받아요.</p>
     </>
   )
@@ -60,7 +69,7 @@ function PointsPage() {
  * 손바닥이 위를 향한 손 + 검지 반지 (Higgsfield 생성 이미지), 오른쪽 아래에 반지 확대 사진(로고·배경 지운 ring.png를 2배로).
  * 손의 반지 → 확대 사진으로 점선, 확대 사진에서 안쪽 센서에 초록 동그라미.
  */
-function RingFigure() {
+export function RingFigure() {
   return (
     <div className="sg-figure">
       <img src={ringWearImg} alt="손바닥이 위를 향한 손, 검지에 낀 반지" width={640} height={640} />
