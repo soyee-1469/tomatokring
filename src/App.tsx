@@ -20,6 +20,7 @@ const SignalScreen = lazy(() => import('./screens/SignalScreen').then((m) => ({ 
 const GoalsScreen = lazy(() => import('./screens/ProfileGoalsScreen').then((m) => ({ default: m.GoalsScreen })))
 const ProfileScreenMy = lazy(() => import('./screens/ProfileGoalsScreen').then((m) => ({ default: m.ProfileScreenMy })))
 const RewardHistoryAllScreen = lazy(() => import('./screens/RewardHistoryScreen').then((m) => ({ default: m.RewardHistoryAllScreen })))
+const StartGuideScreen = lazy(() => import('./screens/StartGuideScreen').then((m) => ({ default: m.StartGuideScreen })))
 const SleepAnalysisScreen = lazy(() => import('./screens/AnalysisScreens').then((m) => ({ default: m.SleepAnalysisScreen })))
 import './index.css'
 
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/vitaling/serial" element={<Navigate to="/vitaling/settings" replace />} /> {/* 고유번호는 반지 연결 시 자동 연동 — 입력 화면 없음 */}
         <Route path="/vitaling/terms" element={<TermsScreen />} />
         <Route path="/vitaling/pair" element={<PairScreen />} />
+        <Route path="/vitaling/start" element={<StartGuideScreen />} /> {/* 처음 안내 3장: 반지 연결 직후 */}
         <Route path="/vitaling/home" element={<HomeScreen />} />
         <Route path="/vitaling/day" element={<DayScoreScreen />} />
         <Route path="/vitaling/reward" element={<Navigate to="/vitaling/day" replace />} />

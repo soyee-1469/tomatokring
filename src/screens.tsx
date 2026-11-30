@@ -22,10 +22,10 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { Header, Phone, PrimaryButton, Row, Steps } from './components/ui'
 import { MetricInfoButton } from './components/AccuracyInfo'
 import { Ri } from './components/Ri'
-import { SLEEP_LAST_NIGHT, SleepHypnogram } from './components/Sleep'
+import { LAST_NIGHT_EFFICIENCY, SLEEP_LAST_NIGHT, SleepHypnogram } from './components/Sleep'
 import { STEPS_BY_HOUR } from './steps'
 import { METRIC_STYLE } from './metricStyle'
-import { PointGuideButton, STRESS_REWARD_MAX, WALK_REWARD_STEPS } from './components/PointGuide'
+import { PointGuideButton, SLEEP_REWARD_MIN_EFF, STRESS_REWARD_MAX, WALK_REWARD_STEPS } from './components/PointGuide'
 import { dayBundle, GRADE_COPY, gradeOf, recentAvg7 } from './rhythm'
 import { AUTO_MODE_LABEL, dayLog } from './measureLog'
 import { SURVEY_OPEN } from './survey'
@@ -236,7 +236,7 @@ export function PairScreen() {
               <PrimaryButton disabled={!selected || busy} onClick={connect}>{busy ? '연결 중…' : '연결하기'}</PrimaryButton>
             )}
             {step === 'done' && (
-              <PrimaryButton onClick={() => navigate('/vitaling/home', { replace: true })}>홈으로</PrimaryButton>
+              <PrimaryButton onClick={() => navigate('/vitaling/start', { replace: true })}>다음</PrimaryButton>
             )}
             {step === 'scan' && (
               <button type="button" className="btn-cancel" onClick={() => navigate('/vitaling/home')}>나중에 연결할게요</button>
@@ -1028,6 +1028,7 @@ export function HomeScreen() {
   const surveyClaimed = isClaimed(session, 'survey')
   const stressShow = stressSel > 0
   const sleepShow = day.sleepHours[day.sleepHours.length - 1] > 0
+  const sleepEligible = sleepShow && LAST_NIGHT_EFFICIENCY >= SLEEP_REWARD_MIN_EFF
   /** 카드 탭 → 상세 보기(start=false), 측정 버튼 → 상세에서 바로 측정 시작(start=true, run=1) */
   /** 포인트 카드의 항목을 누르면 홈의 해당 카드로 스크롤 (카드가 없으면 상세로) */
   const CARD_CLASS: Record<MissionCardKind, string> = { stress: 'stress', diet: 'diet', walk: 'walk', sleep: 'sleep', survey: 'survey' }
@@ -1181,11 +1182,12 @@ export function HomeScreen() {
           kind, '수면', 'moon',
           sleepShow ? <strong>{Math.floor(sleepH)}<small>시간</small> {Math.round((sleepH - Math.floor(sleepH)) * 60)}<small>분</small></strong> : <strong className="empty">기록 전</strong>,
           <>
-            <span>{`수면 기록 ${formatP(SLEEP_REWARD_P)}`}</span>
+            {/* 값 바로 아래: 포인트 받는 조건 (걷기·스트레스와 같은 꼴) */}
+            <span className="cond">효율 {SLEEP_REWARD_MIN_EFF}%<Ri name="arrow-up" size={12} aria-label="이상" /> {formatP(SLEEP_REWARD_P)}</span>
           </>,
           sleepShow ? <SleepHypnogram segments={SLEEP_LAST_NIGHT} height={36} className="home-vital-spark" /> : null,
           () => goMeasure('sleep'),
-          pointBtn('sleep', SLEEP_REWARD_P, sleepClaimed, sleepShow),
+          pointBtn('sleep', SLEEP_REWARD_P, sleepClaimed, sleepEligible),
           autoTip,
         )
       case 'survey':
@@ -1317,7 +1319,7 @@ export function HomeScreen() {
                 </div>
                 <TodayMissionCard
                   claimed={{ stress: stressClaimed, diet: dietClaimed, walk: walkClaimed, sleep: sleepClaimed, survey: surveyClaimed }}
-                  ready={{ stress: stressShow && stressEligible && !stressClaimed, diet: dietMeasured && !dietClaimed, walk: walkEligible && !walkClaimed, sleep: sleepShow && !sleepClaimed, survey: surveyMeasured && !surveyClaimed }}
+                  ready={{ stress: stressShow && stressEligible && !stressClaimed, diet: dietMeasured && !dietClaimed, walk: walkEligible && !walkClaimed, sleep: sleepEligible && !sleepClaimed, survey: surveyMeasured && !surveyClaimed }}
                   onItem={focusCard}
                 />
                 <div className="elder-section-row">

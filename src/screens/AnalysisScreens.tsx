@@ -7,11 +7,11 @@ import { Header, Phone, PrimaryButton } from '../components/ui'
 import { isMeasureDone, markMeasureDone } from '../session'
 import { useSession } from '../useSession'
 import { ClaimBanner } from '../components/ClaimBanner'
-import { PointTip } from '../components/PointGuide'
+import { PointTip, SLEEP_REWARD_MIN_EFF } from '../components/PointGuide'
 import { parseDateKey, recentDate, todayStart } from './MeasureScreen'
 import { DateLine } from '../components/DateLine'
 import { Ri } from '../components/Ri'
-import { SLEEP_LAST_NIGHT, SLEEP_TONES, SleepHypnogram, sleepEfficiencyLevel, sleepMinutesLabel, sleepStageTotals, type SleepSegment } from '../components/Sleep'
+import { LAST_NIGHT_EFFICIENCY, SLEEP_LAST_NIGHT, SLEEP_TONES, SleepHypnogram, sleepEfficiencyLevel, sleepMinutesLabel, sleepStageTotals, type SleepSegment } from '../components/Sleep'
 import {
   SLEEP_COLORS,
 } from '../palette'
@@ -26,7 +26,7 @@ const SLEEP_NIGHTS: readonly {
   spo2: readonly [number, number, number]
 }[] = [
   {
-    total: 432, start: '22:21', end: '06:21', efficiency: 84, segments: SLEEP_LAST_NIGHT,
+    total: 432, start: '22:21', end: '06:21', efficiency: LAST_NIGHT_EFFICIENCY, segments: SLEEP_LAST_NIGHT,
     hr: [52, 58, 71], spo2: [94, 97, 99],
   },
   {
@@ -245,7 +245,7 @@ export function SleepAnalysisScreen() {
 
             <div className="elder-sleep-card">
               {sleepDone ? (
-                <ClaimBanner kind="sleep" doneText="확인 완료" />
+                <ClaimBanner kind="sleep" doneText="확인 완료" eligible={SLEEP_NIGHTS[0].efficiency >= SLEEP_REWARD_MIN_EFF} ineligibleText={`지난밤 수면 효율 ${SLEEP_NIGHTS[0].efficiency}%로 기준(${SLEEP_REWARD_MIN_EFF}% 이상)보다 낮아요.`} />
               ) : (
                 <button type="button" className="ms-now-btn" onClick={() => markMeasureDone('sleep')}>
                   지난밤 수면 확인 완료

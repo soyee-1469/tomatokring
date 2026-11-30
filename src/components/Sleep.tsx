@@ -23,6 +23,9 @@ export const SLEEP_LAST_NIGHT: readonly SleepSegment[] = [
   { stage: 'awake', min: 10 }, { stage: 'light', min: 40 },
 ]
 
+/** 지난밤 수면 효율(%) 샘플 — 홈 수면 카드와 수면 상세가 같은 값으로 포인트를 판정 */
+export const LAST_NIGHT_EFFICIENCY = 84
+
 /** 수면 효율(%) 등급 */
 export function sleepEfficiencyLevel(pct: number) {
   if (pct >= 81) return { label: '최상', tone: 'ok' as const }

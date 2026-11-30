@@ -103,10 +103,10 @@ docs/
 | 스트레스 | 20만 P | 하루 중 스트레스 지수 **30 이하** 기록이 하나라도 있으면 (자동·직접 측정 구분 없음) | 하루 1회 |
 | 식단 | 20만 P | 식단 사진 업로드 (아침·점심·저녁 중 1회) | 하루 1회 |
 | 걷기 | 20만 P | 하루 **8,000걸음 이상** | 하루 1회 |
-| 수면 | 20만 P | 수면 기록이 있으면 (조건 없음) | 하루 1회 |
+| 수면 | 20만 P | 지난밤 **수면 효율 81% 이상** (정책표 수면 효율 기준 '최상') | 하루 1회 |
 | 설문 | 500만 P | 월간 설문 참여 | 한 달 1회 |
 
-- 코드: `REWARD_P`(`components/ClaimBanner.tsx`), `STRESS_REWARD_MAX`·`WALK_REWARD_STEPS`(`components/PointGuide.tsx`)
+- 코드: `REWARD_P`(`components/ClaimBanner.tsx`), `STRESS_REWARD_MAX`·`WALK_REWARD_STEPS`·`SLEEP_REWARD_MIN_EFF`(`components/PointGuide.tsx`)
 - 받기 버튼은 **홈 카드에만** 있습니다. 상세 화면은 맨 위 '포인트 Tip'으로 조건만 안내합니다.
 - 일 단위는 자정에 초기화(`YYYY-MM-DD` 키), 설문은 달 단위(`YYYY-MM` 키) — `session.periodKey()`
 - **설문은 아직 운영 전**: `src/survey.ts`의 `SURVEY_OPEN = false`입니다. 열 때 `true`로 바꾸고 `SURVEY_FORM_URL`에 구글 설문지 주소를 넣습니다. 운영 전에는 오늘의 미션 개수·금액에서 빠집니다.

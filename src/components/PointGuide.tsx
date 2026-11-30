@@ -4,15 +4,16 @@ import { PrimaryButton } from './ui'
 import { REWARD_P, formatP } from './ClaimBanner'
 import type { MissionCardKind } from '../session'
 
-/** 포인트 지급 기준 (11/09 수정본 정책표) — 수치 기준이 있는 건 스트레스·걷기 둘뿐 */
+/** 포인트 지급 기준 (11/09 수정본 정책표) — 수치 기준이 있는 건 스트레스·걷기·수면 */
 export const STRESS_REWARD_MAX = 30 // 스트레스 30점 이하(0~30)일 때 지급
 export const WALK_REWARD_STEPS = 8_000 // 8,000걸음 이상일 때 지급
+export const SLEEP_REWARD_MIN_EFF = 81 // 지난밤 수면 효율 81% 이상('최상')일 때 지급 — 정책표 수면 효율 기준의 주황 표시 (2026-11-30)
 
 const RULES: readonly { kind: MissionCardKind; label: string; rule: string }[] = [
   { kind: 'stress', label: '스트레스', rule: `하루 중 ${STRESS_REWARD_MAX}점 이하 기록이 있을 때` },
   { kind: 'diet', label: '식단', rule: '식단 사진을 올리면' },
   { kind: 'walk', label: '걷기', rule: `하루 ${WALK_REWARD_STEPS.toLocaleString('ko-KR')}걸음 이상 걸으면` },
-  { kind: 'sleep', label: '수면', rule: '지난밤 수면 기록이 있으면' },
+  { kind: 'sleep', label: '수면', rule: `지난밤 수면 효율이 ${SLEEP_REWARD_MIN_EFF}% 이상이면` },
   { kind: 'survey', label: '설문', rule: '이달의 설문을 마치면' },
 ]
 /** 한 달(30일) 최대: 매일 받는 네 항목 × 30일 + 월 1회 설문 */
