@@ -271,6 +271,9 @@ function HealthBody() {
   )
 }
 
+/** 상세 '지금 측정하기' 게이지 시간 — CSS 게이지 기본값(--busy-ms 3s)과 같게 */
+const DETAIL_MEASURE_MS = 3000
+
 function MeasureNow({
   label,
   busy,
@@ -305,6 +308,7 @@ function LiveBody({
 }) {
   const [busy, setBusy] = useState(false)
   const started = useRef(false)
+  // 측정하기 버튼이 왼쪽부터 게이지로 차오르는 시간 = 측정 시간 (900ms면 게이지가 번쩍하고 끝나 홈 카드와 같은 3초로)
   const onMeasure = () => {
     setBusy(true)
     window.setTimeout(() => {
@@ -314,7 +318,7 @@ function LiveBody({
         if (isMeasureDone(getSession(), 'stress')) addStressReading(25 + (Math.floor(Date.now() / 1000) % 21))
         else markMeasureDone('stress')
       }
-    }, 900)
+    }, DETAIL_MEASURE_MS)
   }
   useEffect(() => {
     if (!autoStart || started.current) return

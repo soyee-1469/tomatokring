@@ -235,7 +235,7 @@ export function VitalDayBodyV2({
       {/* 기록이 없는 오늘: 숫자 바로 아래에 측정 버튼 하나만 (빈 그래프·빈 기록 목록보다 먼저) */}
       {isToday && !has && (
         <div className="v2-now-first">
-          <button type="button" className="v2-now" disabled={busy} onClick={onMeasure}>
+          <button type="button" className={`v2-now${busy ? ' busy' : ''}`} disabled={busy} onClick={onMeasure}>
             {busy ? '측정 중…' : metric === 'stress' ? '스트레스 측정하기' : '지금 측정하기'}
           </button>
         </div>
@@ -282,7 +282,7 @@ export function VitalDayBodyV2({
           ))}
         </ul>
         {isToday && (
-          <button type="button" className="v2-now" disabled={busy} onClick={onMeasure}>
+          <button type="button" className={`v2-now${busy ? ' busy' : ''}`} disabled={busy} onClick={onMeasure}>
             {busy ? '측정 중…' : manual ? '다시 측정하기' : metric === 'stress' ? '스트레스 측정하기' : '지금 측정하기'}
           </button>
         )}

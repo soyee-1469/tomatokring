@@ -1077,12 +1077,11 @@ export function HomeScreen() {
       {action && note && <p className="home-tile-note">{note}</p>}
     </div>
   )
-  // 재기는 걷기·수면의 '자동' 알약과 같은 크기의 알약 버튼: 작은 아이콘 + '측정' (2열 카드 폭에서 '측정하기'는 '심박변이도' 같은 긴 이름을 덮음). 재는 동안은 아이콘만 돌아가는 것으로 바뀜
+  // 재기는 걷기·수면의 '자동' 알약과 같은 크기의 알약 버튼: 작은 아이콘 + '측정' (2열 카드 폭에서 '측정하기'는 '심박변이도' 같은 긴 이름을 덮음). 재는 동안은 알약이 왼쪽부터 게이지로 차오름 (2026-12-01)
   const measureBtn = (kind: MeasureTileKind) =>
     busyTile === kind ? (
       <button type="button" className="home-tile-measure busy" disabled aria-label="재는 중" style={{ ['--busy-ms' as string]: `${MEASURE_MS[kind]}ms` }}>
-        <Ri name="loader-4" size={12} className="spin" />
-        측정
+        측정 중
       </button>
     ) : (
       <button type="button" className="home-tile-measure" onClick={() => measureTile(kind)} disabled={busyTile !== null} aria-label="측정하기" title="측정하기">
@@ -1181,7 +1180,7 @@ export function HomeScreen() {
       case 'sleep':
         return tile(
           kind, '수면', 'moon',
-          sleepShow ? <strong>{Math.floor(sleepH)}<small>시간</small> {Math.round((sleepH - Math.floor(sleepH)) * 60)}<small>분</small></strong> : <strong className="empty">기록 전</strong>,
+          sleepShow ? <strong>{Math.floor(sleepH)}<small>시간</small> {Math.round((sleepH - Math.floor(sleepH)) * 60)}<small>분</small><small className="st">효율 {LAST_NIGHT_EFFICIENCY}%</small></strong> : <strong className="empty">기록 전</strong>,
           <>
             {/* 값 바로 아래: 포인트 받는 조건 (걷기·스트레스와 같은 꼴) */}
             <span className="cond">효율 {SLEEP_REWARD_MIN_EFF}%<Ri name="arrow-up" size={12} aria-label="이상" /> {formatP(SLEEP_REWARD_P)}</span>
@@ -1535,8 +1534,8 @@ export function SettingsScreen() {
 export function GuideScreen() {
   const navigate = useNavigate()
 
-  const steps = [
-    { n: '1', title: '반지 연결', desc: '블루투스를 켜고 반지를 가까이 두면 t.ring이 반지를 찾아 연결해요. 고유번호는 자동으로 찾아 연동해요.' },
+  const steps: { n: string; title: string; desc: string; note?: string }[] = [
+    { n: '1', title: '반지 연결', desc: '블루투스를 켜고 반지를 가까이 두면 t.ring이 반지를 찾아 연결해요. 고유번호는 자동으로 찾아 연동해요.', note: 'b.ring 앱 등 다른 앱에 연결된 반지는 토마톡에서 연결되지 않아요. 그 앱에서 먼저 연결을 해제해 주세요. 연결을 해제해도 기록은 지워지지 않아요. 토마톡에 연결한 뒤 마이 > 데이터 복원에서 받아 오세요.' },
     { n: '2', title: '매일 착용하고 잠자기', desc: `잘 때도 끼고 자야 수면 기록이 쌓여요. 수면 효율 ${SLEEP_REWARD_MIN_EFF}% 이상이면 수면 포인트를 받고, 유효 기록 ${RHYTHM_MIN_DAYS}회부터 바디 리듬 점수가 나와요.` },
     { n: '3', title: '홈에서 확인하고 포인트 받기', desc: '스트레스 · 식단 · 걷기 · 수면 · 설문을 확인하면 포인트가 지급돼요.' },
   ]
@@ -1570,6 +1569,7 @@ export function GuideScreen() {
                   <div>
                     <b>{s.title}</b>
                     <span>{s.desc}</span>
+                    {s.note && <p className="guide-step-note">{s.note}</p>}
                   </div>
                 </div>
               ))}
@@ -1615,6 +1615,15 @@ export function GuideScreen() {
 
 const FAQ: { group: string; icon: string; color: string; items: { q: string; a: string[] }[] }[] = [
   {
+    group: '반지 연결',
+    icon: 'bluetooth',
+    color: '#1a2332',
+    items: [
+      { q: '반지가 연결되지 않아요', a: ['반지는 한 번에 한 앱에만 연결돼요. b.ring 앱 등 다른 앱에 연결돼 있으면 토마톡에서 연결되지 않아요.', '1. 반지가 연결된 앱(b.ring 등)에서 연결을 해제해 주세요.', '2. 휴대폰 블루투스를 켜고 반지를 가까이 두세요.', '3. 토마톡에서 다시 연결해 주세요. (마이 > 기기 설정 > 반지 연결하기)', '4. 전에 쌓인 기록은 마이 > 데이터 복원에서 받아 오세요.', '그래도 안 되면 1:1 문의로 알려 주세요.'] },
+      { q: '다른 앱에서 연결을 해제하면 기록이 지워지나요?', a: ['아니요. 측정한 기록은 서버에 저장돼 있어서 연결을 해제해도 지워지지 않아요.', '토마톡에 반지를 연결한 뒤 마이 > 데이터 복원에서 기간을 골라 받아 오세요.', '최근 7일 · 14일 · 30일 또는 직접 선택할 수 있고, 오늘 기준 73일 전 기록까지 받아 올 수 있어요.'] },
+    ],
+  },
+  {
     group: '심박수',
     icon: 'heart-pulse',
     color: '#CD313E',
@@ -1647,9 +1656,10 @@ export function HelpScreen() {
           <Header title="도움말 · 문의" backTo="/vitaling/my" />
           <div className="scroll elder-body">
 
+            <h2 className="faq-head">자주 묻는 질문</h2>
             {FAQ.map((g) => (
               <section key={g.group} className="faq-group">
-                <h2 className="faq-title"><Ri name={g.icon} fill size={22} style={{ color: g.color }} /> {g.group} FAQ</h2>
+                <h3 className="faq-title"><Ri name={g.icon} fill size={22} style={{ color: g.color }} /> {g.group}</h3>
                 {g.items.map((it) => {
                   const id = `${g.group}:${it.q}`
                   const on = open === id
